@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almaty Eco & Air AI</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef4f8; margin: 0; padding: 16px; color: #1e293b; }
+  .box { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  h1 { font-size: 21px; margin: 0 0 6px; color: #0f172a; }
+  .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+  select, button { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; box-sizing: border-box; }
+  button { background: #16a34a; color: #fff; border: none; font-weight: 600; margin-top: 18px; cursor: pointer; }
+  button:hover { background: #15803d; }
+  .res { margin-top: 18px; padding: 15px; border-radius: 12px; background: #f0fdf4; border-left: 4px solid #16a34a; display: none; line-height: 1.5; }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .high { background: #fee2e2; color: #991b1b; }
+  .mid { background: #fef9c3; color: #854d0e; }
+  .low { background: #dcfce7; color: #166534; }
+  ul { margin: 8px 0 0 18px; padding: 0; font-size: 13px; }
+  .foot { font-size: 11px; color: #94a3b8; margin-top: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🌱 Almaty Eco & Air AI</h1>
+  <p class="sub">Алматы қаласының ауа ластану себептерін талдап, экологиялық шешім ұсынатын ЖИ-кеңесші</p>
+
+  <label>Қала ауданы / аймақ:</label>
+  <select id="zone">
+    <option value="center">Алмалы / Бостандық (Орталық және көлік трафигі)</option>
+    <option value="north">Алатау / Түрксіб / Жетісу (ЖЭО және жеке сектор)</option>
+    <option value="construction">Наурызбай / Қарқынды құрылыс аймағы</option>
+    <option value="mountain">Медеу / Тау бөктері</option>
+  </select>
+
+  <label>Негізгі ластаушы фактор:</label>
+  <select id="factor">
+    <option value="transport">Автокөліктерден шығатын зиянды газдар</option>
+    <option value="heating">ЖЭО және қатты отын жағатын жеке сектор</option>
+    <option value="dust">Құрылыс жұмыстары мен шаң-тозаң</option>
+  </select>
+
+  <label>Тәулік уақыты:</label>
+  <select id="time">
+    <option value="rush">Қарбалас сағат (08:00–10:00 / 18:00–20:00)</option>
+    <option value="day">Күндізгі уақыт (11:00–17:00)</option>
+    <option value="night">Түнгі уақыт (21:00–06:00)</option>
+  </select>
+
+  <button onclick="runAI()">ЖИ-талдау және шешім алу</button>
+
+  <div class="res" id="res"></div>
+  <div class="foot">Деректер негізі: Алматы қаласының экологиялық факторлары (көлік, ЖЭО, жеке сектор, құрылыс)</div>
+</div>
+
+<script>
+function runAI() {
+  const z = document.getElementById('zone').value;
+  const f = document.getElementById('factor').value;
+  const t = document.getElementById('time').value;
+
+  let risk = 50;
+  if (z === 'north' || z === 'center') risk += 25;
+  if (z === 'construction') risk += 20;
+  if (z === 'mountain') risk -= 20;
+  if (t === 'rush' || t === 'night') risk += 15;
+
+  let cls = 'mid', lvl = 'Орташа экологиялық жүктеме (' + risk + '/100)';
+  if (risk >= 75) { cls = 'high'; lvl = 'Жоғары ластану тәуекелі (' + risk + '/100)'; }
+  else if (risk < 50) { cls = 'low'; lvl = 'Қолайлы жағдай (' + risk + '/100)'; }
+
+  let solutions = '';
+  if (f === 'transport') {
+    solutions = `
+      <li>Жеке көлік орнына қоғамдық көлік пен метроны пайдалану;</li>
+      <li>Экологиялық таза көлік түрлеріне (электромобиль, велосипед) басымдық беру;</li>
+      <li>Жол жиегіндегі көгалдандыру белдеулерін кеңейту.</li>`;
+  } else if (f === 'heating') {
+    solutions = `
+      <li>Жеке секторды газдандыру және таза энергия көздерін қолдану;</li>
+      <li>Тұрғын үйлерде энергияны үнемдеу технологияларын енгізу;</li>
+      <li>Кешкі және түнгі уақытта ашық ауада белсенділікті шектеу.</li>`;
+  } else {
+    solutions = `
+      <li>Құрылыс алаңдарында шаң басу және су себу бақылауын күшейту;</li>
+      <li>Аула мен көше бойында көгалдандыру жұмыстарын көбейту;</li>
+      <li>Желді күндері қорғаныс шараларын сақтау.</li>`;
+  }
+
+  const out = document.getElementById('res');
+  out.style.display = 'block';
+  out.innerHTML = `<span class="tag ${cls}">${lvl}</span><br><strong>ЖИ ұсынған шешу жолдары:</strong><ul>${solutions}</ul>`;
+}
+</script>
+</body>
+</html>
